@@ -1,0 +1,65 @@
+# Assignment 2 - White Box Testing (Group 2)
+
+## 1. Process and assumptions
+
+### 1.1 Withdrawal - slice on FinalUse(fee)
+
+The tests are in src/test/java/bank/utils/FeesCalculatorWithdrawalTest.java. The numbers next to the code are its line numbers in FeesCalculator.java, with comments and blank lines skipped.
+
+```java
+ 6  public double calculateWithdrawalFee(double amount, double accountBalance, boolean student, int dayOfWeek) {
+ 8      double feePercentage;
+10      if (student) {
+12          if ((dayOfWeek == Calendar.SATURDAY) || (dayOfWeek == Calendar.SUNDAY)) {
+13              feePercentage = 0.0;
+14          } else {
+15              feePercentage = 0.001;
+16          }
+17      } else {
+18          if (accountBalance < 1000.00) {
+19              feePercentage = 0.002;
+20          } else if (accountBalance < 10000.00) {
+21              feePercentage = 0.001;
+22          } else {
+23              feePercentage = 0.0;
+24          }
+25      }
+28      double fee = amount * feePercentage;
+30      return fee;
+```
+
+S(fee, 30) = {6, 10, 12, 13, 15, 18, 19, 20, 21, 23, 28}
+
+This comes from starting at the return on line 30 and working backwards. fee comes from line 28, which uses amount and feePercentage. feePercentage can be set on lines 13, 15, 19, 21 or 23, and the ifs on 10, 12, 18 and 20 pick which one. The inputs all come from line 6. Line 8 is left out since it only declares feePercentage, and so is line 30, since that's the line the slice starts from.
+
+Each place feePercentage gets set is on a different branch, so running every line in the slice takes at least 5 tests. There are 2 more on top of that: one so both Saturday and Sunday get tried, and one to try both ends of the 0.1% range (\$1,000 and \$9,999.99).
+
+Assumptions:
+- Each expected fee comes from the rules in the Assignment 2 spec, not from the code.
+- Days are numbered the way Java's Calendar does it: 1 is Sunday, 2 is Monday and 7 is Saturday.
+- The spec doesn't say what happens at exactly \$10,000, so the no-fee case uses \$10,000.01 instead.
+- Every test withdraws \$1,000, which keeps the fees easy to check by hand.
+
+## 2. Test cases and results
+
+### 2.1 Withdrawal
+
+All 7 tests passed.
+
+| ID | Amount | Balance | Student | Day | Expected | Actual | Slice lines covered | Result |
+|---|---|---|---|---|---|---|---|---|
+| WS-1 | 1000 | 500 | true | 7 (Sat) | 0.0 | 0.0 | 6, 10, 12, 13, 28 | Pass |
+| WS-2 | 1000 | 500 | true | 1 (Sun) | 0.0 | 0.0 | 6, 10, 12, 13, 28 | Pass |
+| WS-3 | 1000 | 500 | true | 2 (Mon) | 1.0 | 1.0 | 6, 10, 12, 15, 28 | Pass |
+| WS-4 | 1000 | 999.99 | false | 2 (Mon) | 2.0 | 2.0 | 6, 10, 18, 19, 28 | Pass |
+| WS-5 | 1000 | 1000 | false | 2 (Mon) | 1.0 | 1.0 | 6, 10, 18, 20, 21, 28 | Pass |
+| WS-6 | 1000 | 9999.99 | false | 2 (Mon) | 1.0 | 1.0 | 6, 10, 18, 20, 21, 28 | Pass |
+| WS-7 | 1000 | 10000.01 | false | 2 (Mon) | 0.0 | 0.0 | 6, 10, 18, 20, 23, 28 | Pass |
+
+Together the tests run every line in the slice. JaCoCo shows calculateWithdrawalFee at 100% line coverage (11 of 11) and 100% branch coverage (10 of 10).
+
+## 3. Fault localization
+
+### 3.1 Withdrawal
+
+None of the withdrawal tests failed, so no faults were found in calculateWithdrawalFee.

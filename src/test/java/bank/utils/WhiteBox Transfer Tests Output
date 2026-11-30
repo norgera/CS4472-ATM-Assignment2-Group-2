@@ -1,0 +1,121 @@
+Here is the output after I ran WhiteBoxTransferTests.java:
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+.
++-- JUnit Platform Suite [OK]
++-- JUnit Jupiter [OK]
+| '-- WhiteBoxTransferTests [OK]
+|   +-- testNonStudentHighAmountLowBalanceToHighBalance() [X] expected: <0.05> but was: <0.5>
+|   +-- testStudentLowAmountHighBalanceToHighBalance() [X] expected: <0.2475> but was: <2.475>
+|   +-- testNonStudentHighAmountHighBalanceToHighBalance() [X] expected: <0.25> but was: <5.5>
+|   +-- testStudentHighAmountLowBalanceToHighBalance() [X] expected: <0.025> but was: <0.25>
+|   +-- testStudentLowAmountLowBalanceToLowBalance() [X] expected: <0.099> but was: <0.99>
+|   +-- testNonStudentHighAmountLowBalanceToLowBalance() [X] expected: <0.1> but was: <1.0>
+|   +-- testNonStudentLowAmountLowBalanceToLowBalance() [X] expected: <0.198> but was: <1.98>
+|   +-- testNonStudentLowAmountHighBalanceToLowBalance() [X] expected: <0.99> but was: <9.9>
+|   +-- testStudentHighAmountHighBalanceToHighBalance() [X] expected: <0.125> but was: <1.25>
+|   +-- testNonStudentLowAmountLowBalanceToHighBalance() [X] expected: <0.099> but was: <0.99>
+|   +-- testStudentHighAmountLowBalanceToLowBalance() [X] expected: <0.05> but was: <0.5>
+|   +-- testStudentLowAmountHighBalanceToLowBalance() [X] expected: <0.495> but was: <4.95>
+|   +-- testNonStudentHighAmountHighBalanceToLowBalance() [X] expected: <0.5> but was: <5.0>
+|   +-- testNonStudentLowAmountHighBalanceToHighBalance() [X] expected: <0.495> but was: <4.95>
+|   +-- testStudentLowAmountLowBalanceToHighBalance() [X] expected: <0.0495> but was: <0.495>
+|   '-- testStudentHighAmountHighBalanceToLowBalance() [X] expected: <0.25> but was: <2.5>
+'-- JUnit Vintage [OK]
+
+Failures (16):
+  JUnit Jupiter:WhiteBoxTransferTests:testNonStudentHighAmountLowBalanceToHighBalance()
+    MethodSource [className = 'bank.utils.WhiteBoxTransferTests', methodName = 'testNonStudentHighAmountLowBalanceToHighBalance', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0.05> but was: <0.5>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1063)
+       bank.utils.WhiteBoxTransferTests.testNonStudentHighAmountLowBalanceToHighBalance(WhiteBoxTransferTests.java:112)
+  JUnit Jupiter:WhiteBoxTransferTests:testStudentLowAmountHighBalanceToHighBalance()
+    MethodSource [className = 'bank.utils.WhiteBoxTransferTests', methodName = 'testStudentLowAmountHighBalanceToHighBalance', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0.2475> but was: <2.475>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1063)
+       bank.utils.WhiteBoxTransferTests.testStudentLowAmountHighBalanceToHighBalance(WhiteBoxTransferTests.java:42)
+  JUnit Jupiter:WhiteBoxTransferTests:testNonStudentHighAmountHighBalanceToHighBalance()
+    MethodSource [className = 'bank.utils.WhiteBoxTransferTests', methodName = 'testNonStudentHighAmountHighBalanceToHighBalance', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0.25> but was: <5.5>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1063)
+       bank.utils.WhiteBoxTransferTests.testNonStudentHighAmountHighBalanceToHighBalance(WhiteBoxTransferTests.java:126)
+  JUnit Jupiter:WhiteBoxTransferTests:testStudentHighAmountLowBalanceToHighBalance()
+    MethodSource [className = 'bank.utils.WhiteBoxTransferTests', methodName = 'testStudentHighAmountLowBalanceToHighBalance', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0.025> but was: <0.25>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1063)
+       bank.utils.WhiteBoxTransferTests.testStudentHighAmountLowBalanceToHighBalance(WhiteBoxTransferTests.java:56)
+  JUnit Jupiter:WhiteBoxTransferTests:testStudentLowAmountLowBalanceToLowBalance()
+    MethodSource [className = 'bank.utils.WhiteBoxTransferTests', methodName = 'testStudentLowAmountLowBalanceToLowBalance', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0.099> but was: <0.99>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1063)
+       bank.utils.WhiteBoxTransferTests.testStudentLowAmountLowBalanceToLowBalance(WhiteBoxTransferTests.java:21)
+  JUnit Jupiter:WhiteBoxTransferTests:testNonStudentHighAmountLowBalanceToLowBalance()
+    MethodSource [className = 'bank.utils.WhiteBoxTransferTests', methodName = 'testNonStudentHighAmountLowBalanceToLowBalance', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0.1> but was: <1.0>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1063)
+       bank.utils.WhiteBoxTransferTests.testNonStudentHighAmountLowBalanceToLowBalance(WhiteBoxTransferTests.java:105)
+  JUnit Jupiter:WhiteBoxTransferTests:testNonStudentLowAmountLowBalanceToLowBalance()
+    MethodSource [className = 'bank.utils.WhiteBoxTransferTests', methodName = 'testNonStudentLowAmountLowBalanceToLowBalance', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0.198> but was: <1.98>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1063)
+       bank.utils.WhiteBoxTransferTests.testNonStudentLowAmountLowBalanceToLowBalance(WhiteBoxTransferTests.java:77)
+  JUnit Jupiter:WhiteBoxTransferTests:testNonStudentLowAmountHighBalanceToLowBalance()
+    MethodSource [className = 'bank.utils.WhiteBoxTransferTests', methodName = 'testNonStudentLowAmountHighBalanceToLowBalance', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0.99> but was: <9.9>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1063)
+       bank.utils.WhiteBoxTransferTests.testNonStudentLowAmountHighBalanceToLowBalance(WhiteBoxTransferTests.java:91)
+  JUnit Jupiter:WhiteBoxTransferTests:testStudentHighAmountHighBalanceToHighBalance()
+    MethodSource [className = 'bank.utils.WhiteBoxTransferTests', methodName = 'testStudentHighAmountHighBalanceToHighBalance', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0.125> but was: <1.25>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1063)
+       bank.utils.WhiteBoxTransferTests.testStudentHighAmountHighBalanceToHighBalance(WhiteBoxTransferTests.java:70)
+  JUnit Jupiter:WhiteBoxTransferTests:testNonStudentLowAmountLowBalanceToHighBalance()
+    MethodSource [className = 'bank.utils.WhiteBoxTransferTests', methodName = 'testNonStudentLowAmountLowBalanceToHighBalance', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0.099> but was: <0.99>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1063)
+       bank.utils.WhiteBoxTransferTests.testNonStudentLowAmountLowBalanceToHighBalance(WhiteBoxTransferTests.java:84)
+  JUnit Jupiter:WhiteBoxTransferTests:testStudentHighAmountLowBalanceToLowBalance()
+    MethodSource [className = 'bank.utils.WhiteBoxTransferTests', methodName = 'testStudentHighAmountLowBalanceToLowBalance', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0.05> but was: <0.5>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1063)
+       bank.utils.WhiteBoxTransferTests.testStudentHighAmountLowBalanceToLowBalance(WhiteBoxTransferTests.java:49)
+  JUnit Jupiter:WhiteBoxTransferTests:testStudentLowAmountHighBalanceToLowBalance()
+    MethodSource [className = 'bank.utils.WhiteBoxTransferTests', methodName = 'testStudentLowAmountHighBalanceToLowBalance', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0.495> but was: <4.95>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1063)
+       bank.utils.WhiteBoxTransferTests.testStudentLowAmountHighBalanceToLowBalance(WhiteBoxTransferTests.java:35)
+  JUnit Jupiter:WhiteBoxTransferTests:testNonStudentHighAmountHighBalanceToLowBalance()
+    MethodSource [className = 'bank.utils.WhiteBoxTransferTests', methodName = 'testNonStudentHighAmountHighBalanceToLowBalance', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0.5> but was: <5.0>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1063)
+       bank.utils.WhiteBoxTransferTests.testNonStudentHighAmountHighBalanceToLowBalance(WhiteBoxTransferTests.java:119)
+  JUnit Jupiter:WhiteBoxTransferTests:testNonStudentLowAmountHighBalanceToHighBalance()
+    MethodSource [className = 'bank.utils.WhiteBoxTransferTests', methodName = 'testNonStudentLowAmountHighBalanceToHighBalance', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0.495> but was: <4.95>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1063)
+       bank.utils.WhiteBoxTransferTests.testNonStudentLowAmountHighBalanceToHighBalance(WhiteBoxTransferTests.java:98)
+  JUnit Jupiter:WhiteBoxTransferTests:testStudentLowAmountLowBalanceToHighBalance()
+    MethodSource [className = 'bank.utils.WhiteBoxTransferTests', methodName = 'testStudentLowAmountLowBalanceToHighBalance', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0.0495> but was: <0.495>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1063)
+       bank.utils.WhiteBoxTransferTests.testStudentLowAmountLowBalanceToHighBalance(WhiteBoxTransferTests.java:28)
+  JUnit Jupiter:WhiteBoxTransferTests:testStudentHighAmountHighBalanceToLowBalance()
+    MethodSource [className = 'bank.utils.WhiteBoxTransferTests', methodName = 'testStudentHighAmountHighBalanceToLowBalance', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <0.25> but was: <2.5>
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1063)
+       bank.utils.WhiteBoxTransferTests.testStudentHighAmountHighBalanceToLowBalance(WhiteBoxTransferTests.java:63)
+
+Test run finished after 218 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[        16 tests found           ]
+[         0 tests skipped         ]
+[        16 tests started         ]
+[         0 tests aborted         ]
+[         0 tests successful      ]
+[        16 tests failed          ]

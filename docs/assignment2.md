@@ -40,6 +40,46 @@ Assumptions:
 - The spec doesn't say what happens at exactly \$10,000, so the no-fee case uses \$10,000.01 instead.
 - Every test withdraws \$1,000, which keeps the fees easy to check by hand.
 
+### 1.2 Deposit - DU-paths for `interestPercentage`
+
+The deposit tests are in `src/test/java/bank/utils/FeesCalculatorDepositTest.java`. 
+
+The node numbers used for the path are from the line numbers of `FeesCalculator.java`, where calculateDepositInterest() is written from line 33-73. 
+
+We found every defining node and usage node of `interestPercentage`, and paired each definition with the use to compute the DU-paths.
+Each pair (DEF(interestPercentage, m), USE(interestPercentage, 70)) is a DU-path as m and 70 are initial and final nodes of a path in the CFG. Since
+there are no loops, each path is simple. Then a test case was created from each path.
+
+The DU nodes for `interestPercentage` are the following:
+
+| Variable | Defined at Node | Used at Node |
+|---|---|-------------|
+| interestPercentage | 42, 44, 48, 50, 56, 58, 62, 64 | 70 |
+
+The computed DU-paths are the following:
+
+| Variable | Path (Beginning, End) Nodes | Feasible? | Definition Clear? |
+|---|---|---|---|
+| interestPercentage | 42, 70 | Yes | Yes |
+| interestPercentage | 44, 70 | Yes | Yes |
+| interestPercentage | 48, 70 | Yes | Yes |
+| interestPercentage | 50, 70 | Yes | Yes |
+| interestPercentage | 56, 70 | Yes | Yes |
+| interestPercentage | 58, 70 | Yes | Yes |
+| interestPercentage | 62, 70 | Yes | Yes |
+| interestPercentage | 64, 70 | Yes | Yes |
+
+Node 70 (`double interest = amount * interestPercentage;`) is a c-use and `interestPercentage` has no p-uses.
+The defining nodes are in mutually exclusive branches, meaning there is no path from a defining node to node 70 that contains another defining node, so every DU-path is definition-clear.
+
+JaCoCo reports 100% instruction coverage, 0 missed, 100% branch coverage, 0 missed, and 17/17 executable lines covered for calculateDepositInterest().
+
+Assumptions:
+- Each expected fee comes from the rules in the Assignment 2 spec, not from the code.
+- Test inputs are chosen inside each condition's range, away from the thresholds so boundary faults are not targeted.
+- CFG nodes are source line numbers and closing braces were not made into separate join nodes.
+- Doubles are compared with a tolerance of 1e-9.
+
 ## 2. Test cases and results
 
 ### 2.1 Withdrawal
@@ -58,8 +98,30 @@ All 7 tests passed.
 
 Together the tests run every line in the slice. JaCoCo shows calculateWithdrawalFee at 100% line coverage (11 of 11) and 100% branch coverage (10 of 10).
 
-## 3. Fault localization
+# 2.2 Deposit
+
+8 tests - 7 passed, and 1 failed.
+
+| Test ID | DU-Path (beginning, end node) | Student | Amount | Balance | Expected | Actual | Result |
+|---|---|---|---|---|---|---|---|
+| depositDuPath42To70 | 42, 70 | true | 200 | 2000 | 2.00 | 2.00 | Pass |
+| depositDuPath44To70 | 44, 70 | true | 200 | 500 | 1.00 | 1.00 | Pass |
+| depositDuPath48To70 | 48, 70 | true | 50 | 6000 | 0.25 | 0.25 | Pass |
+| depositDuPath50To70 | 50, 70 | true | 50 | 2000 | 0.00 | 0.10| Fail |
+| depositDuPath56To70 | 56, 70 | false | 1000 | 6000 | 10.00 | 10.00 | Pass |
+| depositDuPath58To70 | 58, 70 | false | 1000 | 2000 | 5.00 | 5.00 | Pass |
+| depositDuPath62To70 | 62, 70 | false | 100 | 20000 | 0.50 | 0.50 | Pass |
+| depositDuPath64To70 | 64, 70 | false | 100 | 2000 | 0.00 | 0.00 | Pass |
+
+
+## 3. Fault Localization
 
 ### 3.1 Withdrawal
 
 None of the withdrawal tests failed, so no faults were found in calculateWithdrawalFee.
+
+### 3.2 Deposit
+
+| Failing test | Suspected fault (file, method, line) | One-line justification |
+|---|---|---|
+| depositDuPath50To70 | FeesCalculator, calculateDepositInterest, line 50 | The spec rule for a student depositing $100 or less with a balance of $5000 or less returns no fee. But line 50 defines a 0.2% rate for this condition. |

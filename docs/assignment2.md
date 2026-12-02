@@ -80,6 +80,42 @@ Assumptions:
 - CFG nodes are source line numbers and closing braces were not made into separate join nodes.
 - Doubles are compared with a tolerance of 1e-9.
 
+### 1.3 FeesCalculator Transfer - Basis Path Testing
+
+The number of basis path tests that we need to create is determined by the cyclomatic complexity; in other words, how many final paths exist in the function.
+
+First, the function checks that the client is a student, which is one decision statement, then it checks if the value transferred is less than $100, which contains two decision statements. Then, the function checks if the client's account balance is less than $1,000, which contains 4 decision statements. Finally, to determine the final transfer interest, it checks if the recipient's account balance is less than $1,000, which contains 8 decision statements.
+
+Let D equal the number of decision statements. D = 1 + 2 + 4 + 8 = 15
+To determine the cyclomatic complexity: C = D + 1 -----> C = 15 + 1 = 16
+
+There are 16 tests required that must cover all unique paths.
+
+A test case can be created for each condition. Additionally, check that the required threshold is exact. For example, if the required value is at least $100, a test case could test with $99 and another could test with $100.
+
+The following represents what each test case is checking for, in addition to the final result:
+
+| Status | Transfer threshold | From account threshold | To account threshold |
+|---|---|---|---|
+| Student | < 100 | < 1000 | < 1000 |
+| Student | < 100 | < 1000 | >= 1000 |
+| Student | < 100 | >= 1000 | < 1000|
+| Student | < 100 | >= 1000 | >= 1000 |
+| Student | >= 100 | < 1000 | < 1000 |
+| Student | >= 100 | < 1000 | >= 1000 |
+| Student | >= 100 | >= 1000 | < 1000 |
+| Student | >= 100 | >= 1000 | >= 1000 |
+| Non Student | < 100 | < 1000 | < 1000 |
+| Non Student | < 100 | < 1000 | >= 1000 |
+| Non Student | < 100 | >= 1000 | < 1000|
+| Non Student | < 100 | >= 1000 | >= 1000 |
+| Non Student | >= 100 | < 1000 | < 1000 |
+| Non Student | >= 100 | < 1000 | >= 1000 |
+| Non Student | >= 100 | >= 1000 | < 1000 |
+| Non Student | >= 100 | >= 1000 | >= 1000 |
+
+The test assumes that the expected transfer fee is defined from the specifications in the assignment and not from the provided code. Specific thresholds are tested to determine that they fit with the specifications. The test compares the expected value and the actual value of up to 3 decimal places.
+
 ## 2. Test cases and results
 
 ### 2.1 Withdrawal
@@ -113,6 +149,25 @@ Together the tests run every line in the slice. JaCoCo shows calculateWithdrawal
 | depositDuPath62To70 | 62, 70 | false | 100 | 20000 | 0.50 | 0.50 | Pass |
 | depositDuPath64To70 | 64, 70 | false | 100 | 2000 | 0.00 | 0.00 | Pass |
 
+# 2.3 Transfer
+| Test # | amount | fromAccountBalnce | toAccountBalance | student | Expected Value | Actual value | Result |
+|---|---|---|---|---|---|---|---|
+| 1 | 99 | 999 | 999 | true | 0.099 | 0.99 | fail |
+| 2 | 99 | 999 | 1000 | true | 0.0495 | 0.495 | fail |
+| 3 | 99 | 1000 | 999 | true | 0.495 | 4.95 | fail |
+| 4 | 99 | 1000 | 1000 | true | 0.2475 | 2.475 | fail |
+| 5 | 100 | 999 | 999 | true | 0.05 | 0.5 | fail |
+| 6 | 100 | 999 | 1000 | true | 0.025 | 0.25 | fail |
+| 7 | 100 | 1000 | 999 | true | 0.25 | 2.5 | fail |
+| 8 | 100 | 1000 | 1000 | true | 0.125 | 1.25 | fail |
+| 9 | 99 | 999 | 999 | false | 0.198 | 1.98 | fail |
+| 10 | 99 | 999 | 1000 | false | 0.099 | 0.99 | fail |
+| 11 | 99 | 1000 | 999 | false | 0.99 | 9.9 | fail |
+| 12 | 99 | 1000 | 1000 | false | 0.495 | 4.95 | fail |
+| 13 | 100 | 999 | 999 | false | 0.1 | 1.0 | fail |
+| 14 | 100 | 999 | 1000 | false | 0.05 | 0.5 | fail |
+| 15 | 100 | 1000 | 999 | false | 0.5 | 5.0 | fail |
+| 16 | 100 | 1000 | 1000 | false | 0.25 | 5.5 | fail |
 
 ## 3. Fault Localization
 
@@ -125,3 +180,26 @@ None of the withdrawal tests failed, so no faults were found in calculateWithdra
 | Failing test | Suspected fault (file, method, line) | One-line justification |
 |---|---|---|
 | depositDuPath50To70 | FeesCalculator, calculateDepositInterest, line 50 | The spec rule for a student depositing $100 or less with a balance of $5000 or less returns no fee. But line 50 defines a 0.2% rate for this condition. |
+
+### 3.3 Transfer
+
+| Failing Test | Suspected fault | One line justification |
+|---|---|---|
+| 1 | line 83: feePercentage = 0.01; | feePercentage must be 0.1, it was defined incorrectly |
+| 2 | line 85: feePercentage = 0.005; | feePercentage must be 0.05, it was defined incorrectly |
+| 3 | line 89: feePercentage = 0.05; | feePercentage must be 0.5, it was defined incorrectly |
+| 4 | line 91: feePercentage = 0.025; | feePercentage must be 0.25, it was defined incorrectly |
+| 5 | line 97: feePercentage = 0.005; | feePercentage must be 0.05, it was defined incorrectly |
+| 6 | line 99: feePercentage = 0.0025; | feePercentage must be 0.025, it was defined incorrectly |
+| 7 | line 103: feePercentage = 0.025; | feePercentage must be 0.25, it was defined incorrectly |
+| 8 | line 105: feePercentage = 0.0125; | feePercentage must be 0.125, it was defined incorrectly |
+| 9 | line 113: feePercentage = 0.02; | feePercentage must be 0.2, it was defined incorrectly |
+| 10 | line 115: feePercentage = 0.01; | feePercentage must be 0.1, it was defined incorrectly |
+| 11 | line 119: feePercentage = 0.1; | feePercentage must be 1, it was defined incorrectly |
+| 12 | line 121: feePercentage = 0.05; | feePercentage must be 0.5, it was defined incorrectly |
+| 13 | line 127: feePercentage = 0.01; | feePercentage must be 0.1, it was defined incorrectly |
+| 14 | line 129: feePercentage = 0.005; | feePercentage must be 0.05, it was defined incorrectly |
+| 15 | line 133: feePercentage = 0.05; | feePercentage must be 0.5, it was defined incorrectly |
+| 16 | line 135: feePercentage = 0.055; | feePercentage must be 0.25, it was defined incorrectly |
+
+With the exception of line 16, all other definitions of feePercentage divide the correct fee percentage by 10, producing incorrect definitions. For line 15, it divides the correct fee percentage by 10 and then adds 0.03 to generate an incorrect definition.

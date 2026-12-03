@@ -1,4 +1,4 @@
-// WhiteBoxTransferTests.java
+// FeesCalculatorTransferTest.java
 
 // use basis path testing for transfer interest rates
 

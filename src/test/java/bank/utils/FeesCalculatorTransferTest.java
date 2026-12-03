@@ -9,7 +9,7 @@ package bank.utils;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
-public class WhiteBoxTransferTests {
+public class FeesCalculatorTransferTest {
 
     // create a new FeesCalculator instance
     FeesCalculator calculator = new FeesCalculator();

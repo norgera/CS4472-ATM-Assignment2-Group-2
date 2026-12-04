@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, dev]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [dev]
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+      - run: mvn -B checkstyle:check
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check phase label
+        id: phase
+        env:
+          IS_PR: ${{ github.event_name == 'pull_request' }}
+          TESTS: ${{ contains(github.event.pull_request.labels.*.name, 'phase:tests') }}
+          FIX: ${{ contains(github.event.pull_request.labels.*.name, 'phase:fix') }}
+        run: |
+          if [ "$IS_PR" = "true" ] && [ "$TESTS" = "$FIX" ]; then
+            echo "::error::PR must have exactly one label: phase:tests or phase:fix"
+            exit 1
+          fi
+          # Only phase:fix makes test failures fatal
+          echo "ignore=$([ "$FIX" = "true" ] && echo false || echo true)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+
+      - run: mvn -B -Dcheckstyle.skip=true -Dmaven.test.failure.ignore=${{ steps.phase.outputs.ignore }} test
+
+      - name: Publish JUnit results
+        if: always()
+        continue-on-error: true
+        uses: EnricoMi/publish-unit-test-result-action@v2
+        with:
+          files: target/surefire-reports/*.xml
+
+      - name: Post coverage comment
+        if: always() && github.event_name == 'pull_request'
+        continue-on-error: true
+        uses: madrapps/jacoco-report@v1.7.1
+        with:
+          paths: target/site/jacoco/jacoco.xml
+          token: ${{ secrets.GITHUB_TOKEN }}

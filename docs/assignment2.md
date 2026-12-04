@@ -72,8 +72,6 @@ The computed DU-paths are the following:
 Node 70 (`double interest = amount * interestPercentage;`) is a c-use and `interestPercentage` has no p-uses.
 The defining nodes are in mutually exclusive branches, meaning there is no path from a defining node to node 70 that contains another defining node, so every DU-path is definition-clear.
 
-JaCoCo reports 100% instruction coverage, 0 missed, 100% branch coverage, 0 missed, and 17/17 executable lines covered for calculateDepositInterest().
-
 Assumptions:
 - Each expected fee comes from the rules in the Assignment 2 spec, not from the code.
 - Test inputs are chosen inside each condition's range, away from the thresholds so boundary faults are not targeted.
@@ -149,7 +147,13 @@ Together the tests run every line in the slice. JaCoCo shows calculateWithdrawal
 | depositDuPath62To70 | 62, 70 | false | 100 | 20000 | 0.50 | 0.50 | Pass |
 | depositDuPath64To70 | 64, 70 | false | 100 | 2000 | 0.00 | 0.00 | Pass |
 
+JaCoCo reports 100% instruction coverage, 0 missed, 100% branch coverage, 0 missed - all 17/17 executable lines, 
+55/55 instructions, and 14/14 branches were covered for calculateDepositInterest (cyclomatic complexity 8).
+
 # 2.3 Transfer
+
+16 tests - 16 failed.
+
 | Test # | amount | fromAccountBalnce | toAccountBalance | student | Expected Value | Actual value | Result |
 |---|---|---|---|---|---|---|---|
 | 1 | 99 | 999 | 999 | true | 0.099 | 0.99 | fail |
@@ -168,6 +172,9 @@ Together the tests run every line in the slice. JaCoCo shows calculateWithdrawal
 | 14 | 100 | 999 | 1000 | false | 0.05 | 0.5 | fail |
 | 15 | 100 | 1000 | 999 | false | 0.5 | 5.0 | fail |
 | 16 | 100 | 1000 | 1000 | false | 0.25 | 5.5 | fail |
+
+JaCoCo reports 100% instruction and 100% branch coverage: 33/33 lines, 111/111 instructions, and 30/30 branches were covered for calculateTransferFee, 
+with cyclomatic complexity 16, matching the computed V(G).
 
 ## 3. Fault Localization
 
